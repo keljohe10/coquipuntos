@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 201, 181, 156; /* #C9B59C - beige/marrón claro */
+  --background-start-rgb: 249, 248, 246; /* #F9F8F6 - beige muy claro */
+  --background-end-rgb: 239, 233, 227; /* #EFE9E3 - beige claro */
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Animación de confetti personalizada */
+@keyframes confetti-move {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--end-x, -100px), var(--end-y, -100px)) rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+
